@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore ExtraCab rear bench fitment options for the Ford Ranger, Isuzu D-Max and Toyota Hilux.">
+  <meta name="theme-color" content="#000000">
+  <title>Rear Bench Fitment | ExtraCab</title>
+  <link rel="icon" href="/assets/extracab-logo.jpg" type="image/jpeg">
+  <link rel="preload" href="/assets/nimbus-narrow-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="fitment.css">
+  <script src="/site.js" defer></script>
+  <script src="fitment.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand" aria-label="ExtraCab home"><img src="/assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
+      <nav aria-label="Main navigation">
+        <a href="/rear-bench/" aria-current="page">Rear bench</a>
+        <a href="/#fitment">Fitment</a>
+        <a href="/#about">About</a>
+      </nav>
+      <button class="button button-outline" type="button" data-enquiry>Enquire <span class="arrow" aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="fitment-hero" aria-labelledby="fitment-heading">
+      <div class="wrap fitment-hero-inner">
+        <a class="fitment-home" href="/"><span aria-hidden="true">←</span> Back to home</a>
+        <h1 id="fitment-heading">Rear bench <em>fitment.</em></h1>
+        <p>Choose your extended-cab bakkie to explore the rear bench options and start a fitment enquiry.</p>
+      </div>
+    </section>
+    <section class="wrap vehicle-section" aria-labelledby="vehicle-heading">
+      <div class="vehicle-section-heading">
+        <h2 id="vehicle-heading">Choose your bakkie.</h2>
+        <p>Fitment varies by generation and model year.</p>
+      </div>
+      <ul class="vehicle-grid">
+        <li>
+          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="ford-name" data-make="Ford" data-model="Ranger" data-cab="SuperCab">
+            <span class="vehicle-media"><img src="/assets/ford-ranger.webp" width="1200" height="800" alt=""></span>
+            <span class="vehicle-info">
+              <span>
+                <span class="vehicle-name" id="ford-name">Ford Ranger</span>
+                <span class="vehicle-cab">SuperCab</span>
+              </span>
+              <span class="vehicle-open" aria-hidden="true"><span class="arrow">↗</span></span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="isuzu-name" data-make="Isuzu" data-model="D-Max" data-cab="Extended Cab">
+            <span class="vehicle-media"><img src="/assets/isuzu-dmax.webp" width="1200" height="800" alt=""></span>
+            <span class="vehicle-info">
+              <span>
+                <span class="vehicle-name" id="isuzu-name">Isuzu D-Max</span>
+                <span class="vehicle-cab">Extended Cab</span>
+              </span>
+              <span class="vehicle-open" aria-hidden="true"><span class="arrow">↗</span></span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="hilux-name" data-make="Toyota" data-model="Hilux" data-cab="Xtra Cab">
+            <span class="vehicle-media"><img src="/assets/toyota-hilux.webp" width="1200" height="800" alt=""></span>
+            <span class="vehicle-info">
+              <span>
+                <span class="vehicle-name" id="hilux-name">Toyota Hilux</span>
+                <span class="vehicle-cab">Xtra Cab</span>
+              </span>
+              <span class="vehicle-open" aria-hidden="true"><span class="arrow">↗</span></span>
+            </span>
+          </button>
+        </li>
+      </ul>
+      <p class="vehicle-note">Vehicle renders are illustrative. Generation and model-year fitment details will be added here.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="/" class="brand" aria-label="ExtraCab home"><img src="/assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
+      <a class="footer-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog id="vehicle-detail" aria-labelledby="vehicle-detail-title">
+    <button class="close" type="button" aria-label="Close fitment details">×</button>
+    <div class="vehicle-detail-media"><img width="1200" height="800" alt=""></div>
+    <div class="vehicle-detail-copy">
+      <p class="eyebrow section-kicker"><span></span> <b class="detail-cab"></b></p>
+      <h2 id="vehicle-detail-title"></h2>
+      <p>Generation and model-year fitment details are coming. Include your bakkie’s model year and any rear cab modifications when you enquire.</p>
+      <button class="button button-dark" type="button" id="vehicle-enquiry">Prepare an enquiry <span class="arrow" aria-hidden="true">↗</span></button>
+    </div>
+  </dialog>
+</body>
+</html>
