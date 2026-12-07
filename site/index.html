@@ -3,25 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the ExtraCab rear bench concept and prepare a fitment enquiry for your extended-cab bakkie.">
-  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Explore the ExtraCab rear bench and find fitment options for your extended-cab bakkie.">
+  <meta name="theme-color" content="#101110">
   <title>ExtraCab | Extended-cab bakkie accessories</title>
   <link rel="icon" href="assets/extracab-logo.jpg" type="image/jpeg">
-  <link rel="preload" href="assets/nimbus-narrow-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <script src="/shop.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#top" class="brand" aria-label="ExtraCab home"><img src="assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
+      <a href="/" class="brand" aria-label="ExtraCab home"><img src="/assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
       <nav aria-label="Main navigation">
-        <a href="/rear-bench/">Rear bench</a>
         <a href="#fitment">Fitment</a>
-        <a href="#about">About</a>
+        <a href="/about/">About</a>
       </nav>
-      <button class="button button-outline" type="button" data-enquiry>Enquire <span class="arrow" aria-hidden="true">↗</span></button>
+      <div class="header-tools">
+        <button class="header-enquiry" type="button" data-enquiry>Enquire</button>
+        <button class="icon-button" type="button" data-search aria-label="Search" aria-haspopup="dialog"><span class="icon-search" aria-hidden="true"></span></button>
+        <button class="icon-button" type="button" data-cart aria-label="Cart" aria-haspopup="dialog"><span class="icon-cart" aria-hidden="true"></span><span class="cart-count" aria-hidden="true" hidden></span></button>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -29,27 +32,9 @@
       <img class="hero-photo" src="assets/hero.webp" width="1920" height="640" alt="" fetchpriority="high">
       <div class="wrap hero-inner">
         <p class="eyebrow hero-kicker"><span></span> Extended-cab bakkie accessories</p>
-        <h1 id="hero-title">Make more of<br>your <em>extra cab.</em></h1>
-        <p class="hero-description">Practical accessories for extended-cab bakkies, starting with the space behind your front seats.</p>
-        <a class="button button-primary" href="/rear-bench/">Explore the rear bench <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="product section-space" id="rear-bench" aria-labelledby="product-title">
-      <div class="wrap product-grid">
-        <figure class="product-media">
-          <img src="assets/bench.webp" width="1536" height="1024" alt="Concept illustration of a black upholstered rear bench inside an extended-cab bakkie" loading="lazy">
-          <figcaption>Concept image</figcaption>
-        </figure>
-        <div class="product-copy">
-          <p class="eyebrow section-kicker"><span></span> Our first product</p>
-          <h2 id="product-title">The rear bench.</h2>
-          <p>A compact bench concept for the space behind the front seats of an extended-cab bakkie. Share your vehicle details to start a conversation about fitment.</p>
-          <div class="product-actions">
-            <a class="button button-dark" href="/rear-bench/">View fitment options <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#fitment">Fitment guide <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
+        <h1 id="hero-title">Make more of<br>your extra cab.</h1>
+        <p class="hero-description">A compact rear bench for the space behind your front seats.</p>
+        <a class="button button-primary" href="/rear-bench/">Explore the rear bench</a>
       </div>
     </section>
 
@@ -59,7 +44,7 @@
           <p class="eyebrow section-kicker"><span></span> Fitment guide</p>
           <h2 id="fitment-title">Start with your bakkie.</h2>
           <p>Rear cab layouts vary by model and year. Have these details handy when you enquire about fitment.</p>
-          <button class="button button-primary" type="button" data-enquiry>Prepare an enquiry <span class="arrow" aria-hidden="true">↗</span></button>
+          <button class="button button-primary" type="button" data-enquiry>Prepare an enquiry</button>
         </div>
         <dl class="fitment-list">
           <div><dt>Make and model</dt><dd>Include the variant or trim if you know it.</dd></div>
@@ -68,20 +53,9 @@
         </dl>
       </div>
     </section>
-
-    <section class="about section-space" id="about" aria-labelledby="about-title">
-      <div class="wrap about-inner">
-        <div>
-          <p class="eyebrow section-kicker"><span></span> About ExtraCab</p>
-          <h2 id="about-title">Built around the extended cab.</h2>
-        </div>
-        <p>ExtraCab is focused on accessories for extended-cab bakkies. We’re starting with a rear bench concept for the space behind the front seats.</p>
-      </div>
-    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a href="#top" class="brand" aria-label="ExtraCab home"><img src="assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
       <a class="footer-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>

@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore ExtraCab rear bench fitment options for the Ford Ranger, Isuzu D-Max and Toyota Hilux.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#101110">
   <title>Rear Bench Fitment | ExtraCab</title>
   <link rel="icon" href="/assets/extracab-logo.jpg" type="image/jpeg">
-  <link rel="preload" href="/assets/nimbus-narrow-bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="fitment.css">
   <script src="/site.js" defer></script>
+  <script src="/shop.js" defer></script>
+  <script src="/bench-uses.js" defer></script>
   <script src="fitment.js" defer></script>
 </head>
 <body id="top">
@@ -19,83 +20,139 @@
     <div class="wrap header-inner">
       <a href="/" class="brand" aria-label="ExtraCab home"><img src="/assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
       <nav aria-label="Main navigation">
-        <a href="/rear-bench/" aria-current="page">Rear bench</a>
         <a href="/#fitment">Fitment</a>
-        <a href="/#about">About</a>
+        <a href="/about/">About</a>
       </nav>
-      <button class="button button-outline" type="button" data-enquiry>Enquire <span class="arrow" aria-hidden="true">↗</span></button>
+      <div class="header-tools">
+        <button class="header-enquiry" type="button" data-enquiry>Enquire</button>
+        <button class="icon-button" type="button" data-search aria-label="Search" aria-haspopup="dialog"><span class="icon-search" aria-hidden="true"></span></button>
+        <button class="icon-button" type="button" data-cart aria-label="Cart" aria-haspopup="dialog"><span class="icon-cart" aria-hidden="true"></span><span class="cart-count" aria-hidden="true" hidden></span></button>
+      </div>
     </div>
   </header>
   <main id="main">
-    <section class="fitment-hero" aria-labelledby="fitment-heading">
-      <div class="wrap fitment-hero-inner">
-        <a class="fitment-home" href="/"><span aria-hidden="true">←</span> Back to home</a>
-        <h1 id="fitment-heading">Rear bench <em>fitment.</em></h1>
-        <p>Choose your extended-cab bakkie to explore the rear bench options and start a fitment enquiry.</p>
+    <section class="bench-uses" id="bench-uses" aria-labelledby="uses-title">
+      <div class="wrap">
+        <h1 id="uses-title">Why the Rear Bench?</h1>
+        <div class="use-tabs" role="tablist" aria-label="Ways to use the rear bench">
+          <button type="button" id="use-road" role="tab" aria-controls="panel-road" aria-selected="true">Road trips</button>
+          <button type="button" id="use-friends" role="tab" aria-controls="panel-friends" aria-selected="false" tabindex="-1">Friends</button>
+          <button type="button" id="use-dog" role="tab" aria-controls="panel-dog" aria-selected="false" tabindex="-1">Dogs</button>
+          <button type="button" id="use-golf" role="tab" aria-controls="panel-golf" aria-selected="false" tabindex="-1">Golf gear</button>
+        </div>
+        <div class="use-panel" id="panel-road" role="tabpanel" aria-labelledby="use-road" tabindex="0">
+          <h2>A padded spot for the long haul</h2>
+          <p>On a cross-country trip, the bench gives day bags and soft luggage a padded surface and helps keep them off the rear cab trim. Secure gear before you set off.</p>
+        </div>
+        <div class="use-panel" id="panel-friends" role="tabpanel" aria-labelledby="use-friends" tabindex="0" hidden>
+          <h2>Room for friends to come along</h2>
+          <p>For compatible bakkies, a rear bench can provide a place for passengers inside the cab. Confirm the seating capacity and approved restraints for your model before carrying passengers.</p>
+        </div>
+        <div class="use-panel" id="panel-dog" role="tabpanel" aria-labelledby="use-dog" tabindex="0" hidden>
+          <h2>Bring your dog along</h2>
+          <p>Give your small dog a soft place inside the cab. For the drive, use a suitable secured travel crate or vehicle harness.</p>
+        </div>
+        <div class="use-panel" id="panel-golf" role="tabpanel" aria-labelledby="use-golf" tabindex="0" hidden>
+          <h2>A soft spot for your clubs</h2>
+          <p>Set your golf bag on the padded bench to keep it off the hard trim and inside the cab. Secure the bag for the drive to the course.</p>
+        </div>
+        <a class="text-link uses-photos-link" href="/rear-bench/photos/">View bench photos</a>
       </div>
     </section>
-    <section class="wrap vehicle-section" aria-labelledby="vehicle-heading">
+
+    <section class="wrap vehicle-section" id="choose-bakkie" aria-labelledby="vehicle-heading">
       <div class="vehicle-section-heading">
         <h2 id="vehicle-heading">Choose your bakkie.</h2>
         <p>Fitment varies by generation and model year.</p>
       </div>
       <ul class="vehicle-grid">
         <li>
-          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="ford-name" data-make="Ford" data-model="Ranger" data-cab="SuperCab">
+          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="ford-name" aria-describedby="ford-price" data-make="Ford" data-model="Ranger" data-cab="SuperCab" data-open-image="/assets/ford-ranger-open.webp" data-focus-x="53%" data-focus-y="53%" data-paint="Slate blue" data-swatch="#596a76">
             <span class="vehicle-media"><img src="/assets/ford-ranger.webp" width="1200" height="800" alt=""></span>
             <span class="vehicle-info">
               <span>
                 <span class="vehicle-name" id="ford-name">Ford Ranger</span>
-                <span class="vehicle-cab">SuperCab</span>
+                <span class="vehicle-cab">SuperCab · 2016 onwards</span>
+                <span class="vehicle-price" id="ford-price"></span>
               </span>
-              <span class="vehicle-open" aria-hidden="true"><span class="arrow">↗</span></span>
             </span>
           </button>
         </li>
         <li>
-          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="isuzu-name" data-make="Isuzu" data-model="D-Max" data-cab="Extended Cab">
+          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="isuzu-name" data-make="Isuzu" data-model="D-Max" data-cab="Extended Cab" data-open-image="/assets/isuzu-dmax-open.webp" data-focus-x="54%" data-focus-y="53%" data-paint="Pearl white" data-swatch="#eee7d9">
             <span class="vehicle-media"><img src="/assets/isuzu-dmax.webp" width="1200" height="800" alt=""></span>
             <span class="vehicle-info">
               <span>
                 <span class="vehicle-name" id="isuzu-name">Isuzu D-Max</span>
                 <span class="vehicle-cab">Extended Cab</span>
               </span>
-              <span class="vehicle-open" aria-hidden="true"><span class="arrow">↗</span></span>
             </span>
           </button>
         </li>
         <li>
-          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="hilux-name" data-make="Toyota" data-model="Hilux" data-cab="Xtra Cab">
+          <button type="button" class="vehicle-card" aria-haspopup="dialog" aria-labelledby="hilux-name" data-make="Toyota" data-model="Hilux" data-cab="Xtra Cab" data-open-image="/assets/toyota-hilux-open.webp" data-focus-x="51%" data-focus-y="54%" data-paint="Warm silver" data-swatch="#a69b85">
             <span class="vehicle-media"><img src="/assets/toyota-hilux.webp" width="1200" height="800" alt=""></span>
             <span class="vehicle-info">
               <span>
                 <span class="vehicle-name" id="hilux-name">Toyota Hilux</span>
                 <span class="vehicle-cab">Xtra Cab</span>
               </span>
-              <span class="vehicle-open" aria-hidden="true"><span class="arrow">↗</span></span>
             </span>
           </button>
         </li>
       </ul>
-      <p class="vehicle-note">Vehicle renders are illustrative. Generation and model-year fitment details will be added here.</p>
+      <p class="vehicle-note">Vehicle renders are illustrative.</p>
     </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a href="/" class="brand" aria-label="ExtraCab home"><img src="/assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
       <a class="footer-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
   <dialog id="vehicle-detail" aria-labelledby="vehicle-detail-title">
     <button class="close" type="button" aria-label="Close fitment details">×</button>
-    <div class="vehicle-detail-media"><img width="1200" height="800" alt=""></div>
+    <div class="vehicle-detail-media" id="vehicle-views" data-view="cab">
+      <img class="vehicle-view-image" alt="" hidden>
+      <div class="vehicle-paint-layer" aria-hidden="true" hidden></div>
+      <span class="vehicle-render-label">Fitment illustration</span>
+      <p id="vehicle-view-status" role="status"></p>
+    </div>
+    <div class="vehicle-view-controls" role="group" aria-label="Vehicle and product views">
+      <button type="button" class="vehicle-view-step" data-step="-1" aria-controls="vehicle-views" aria-label="Previous view"><span aria-hidden="true"></span></button>
+      <p class="vehicle-view-position" role="status" aria-atomic="true"><strong></strong><span></span></p>
+      <button type="button" class="vehicle-view-step" data-step="1" aria-controls="vehicle-views" aria-label="Next view"><span aria-hidden="true"></span></button>
+    </div>
     <div class="vehicle-detail-copy">
       <p class="eyebrow section-kicker"><span></span> <b class="detail-cab"></b></p>
       <h2 id="vehicle-detail-title"></h2>
-      <p>Generation and model-year fitment details are coming. Include your bakkie’s model year and any rear cab modifications when you enquire.</p>
-      <button class="button button-dark" type="button" id="vehicle-enquiry">Prepare an enquiry <span class="arrow" aria-hidden="true">↗</span></button>
+      <dl class="vehicle-colours">
+        <div><dt>Exterior paint</dt><dd><span class="paint-swatch" aria-hidden="true"></span><span class="paint-name"></span></dd></div>
+        <div><dt>Bench upholstery</dt><dd><span class="upholstery-swatch" aria-hidden="true"></span>Graphite black</dd></div>
+      </dl>
+      <div class="vehicle-colour-options" hidden>
+        <label>Exterior paint
+          <select id="vehicle-paint" aria-controls="vehicle-views">
+            <option value="blue">Blue</option>
+            <option value="black">Black</option>
+            <option value="white">White</option>
+          </select>
+        </label>
+        <label>Bench upholstery <select id="bench-upholstery" aria-controls="vehicle-views"></select></label>
+        <p id="upholstery-preview-note" hidden>Brown upholstery is shown as a colour preview.</p>
+      </div>
+      <form id="vehicle-purchase" hidden>
+        <h3>Rear bench</h3>
+        <p class="purchase-price" aria-live="polite"><strong></strong><span></span></p>
+        <div class="purchase-options">
+          <label>Bakkie fitment <select id="vehicle-fitment" name="fitment" required></select></label>
+          <label>Bench option <select id="bench-option" name="variant"></select></label>
+        </div>
+        <button class="button button-primary" type="submit">Add to cart</button>
+      </form>
+      <p id="vehicle-purchase-pending" hidden>Purchase fitment details for this model are coming.</p>
     </div>
   </dialog>
+
 </body>
 </html>

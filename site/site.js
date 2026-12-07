@@ -13,10 +13,10 @@ document.body.insertAdjacentHTML('beforeend', `
         <label>Cab or trim <span>(optional)</span><input name="cab" placeholder="e.g. Xtra Cab" maxlength="90"></label>
       </div>
       <label>Rear cab details <span>(optional)</span><textarea name="notes" rows="2" maxlength="600" placeholder="Existing seats, storage or modifications"></textarea></label>
-      <button class="button button-dark form-submit" type="submit">Create enquiry <span aria-hidden="true">→</span></button>
+      <button class="button button-primary form-submit" type="submit">Create enquiry <span aria-hidden="true">→</span></button>
       <div id="enquiry-result" hidden>
         <label>Enquiry draft<textarea id="enquiry-draft" readonly rows="6"></textarea></label>
-        <button class="button button-dark" id="copy-enquiry" type="button">Copy enquiry</button>
+        <button class="button button-secondary" id="copy-enquiry" type="button">Copy enquiry</button>
       </div>
       <p id="copy-status" role="status"></p>
     </form>
