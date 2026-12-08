@@ -2,7 +2,6 @@ const requestedVehicle = new URLSearchParams(location.search).get('vehicle')?.to
 const vehicleKey = Object.hasOwn(kitVehicles, requestedVehicle) ? requestedVehicle : 'ranger';
 const vehicle = kitVehicles[vehicleKey];
 const vehicleName = `${vehicle.name} ${vehicle.cab}`;
-const orderable = vehicleKey === 'ranger';
 const vehicleCard = document.querySelector('.vehicle-card');
 const vehicleDialog = document.querySelector('#vehicle-detail');
 const upholsterySelect = document.querySelector('#bench-upholstery');
@@ -13,9 +12,9 @@ const variantSelect = purchaseForm.elements.variant;
 const purchasePrice = purchaseForm.querySelector('.purchase-price');
 const gallery = createBenchGallery(document.querySelector('#vehicle-gallery'), vehicle, 'vehicle-views');
 
-if (!orderable) {
+if (vehicleKey !== 'ranger') {
   document.title = `${vehicleName} Rear Seat Kit Fitment | Extra Cab`;
-  document.querySelector('meta[name="description"]').content = `Preview the Extra Cab rear seat kit for your ${vehicleName} and enquire about model-year fitment.`;
+  document.querySelector('meta[name="description"]').content = `Configure an Extra Cab rear seat kit for your ${vehicleName}. Check your model and year and choose your upholstery.`;
   document.querySelector('#vehicle-heading').textContent = `${vehicleName} rear seat kit fitment`;
   document.querySelector('.kit-details-link').href = vehicle.product;
   vehicleCard.setAttribute('aria-label', `Configure ${vehicleName} rear seat kit`);
@@ -35,16 +34,11 @@ const kitPrice = document.querySelector('#kit-price');
 kitPrice.textContent = `From ${formatRand(benchVariants.standard.price)} incl. VAT`;
 vehicleCard.setAttribute('aria-describedby', 'kit-price');
 
-if (!orderable) {
-  fitmentSelect.disabled = true;
-  fitmentSelect.closest('label').hidden = true;
-  document.querySelector('#purchase-reminder').textContent = 'Share your model and year to check fitment.';
-  purchaseForm.querySelector('[type="submit"]').textContent = 'Enquire about fitment';
-}
-
 fitmentSelect.replaceChildren(
   new Option('Select your fitment', '', true, true),
-  ...Object.entries(benchFitments).map(([id, fitment]) => new Option(fitment.optionLabel, id)),
+  ...Object.entries(benchFitments)
+    .filter(([, fitment]) => fitment.vehicle === vehicleKey && !fitment.legacy)
+    .map(([id, fitment]) => new Option(fitment.label, id)),
 );
 
 variantSelect.replaceChildren(...Object.entries(benchVariants).map(([id, variant]) =>
@@ -88,11 +82,8 @@ variantSelect.addEventListener('change', () => selectBenchVariant(variantSelect.
 
 purchaseForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!orderable) {
-    vehicleDialog.close();
-    openEnquiry(vehicle);
-    return;
-  }
+  const fitment = benchFitments[fitmentSelect.value];
+  if (fitment?.vehicle !== vehicleKey || fitment.legacy) return;
   if (!addBenchToCart(fitmentSelect.value, variantSelect.value)) return;
   vehicleDialog.close();
   openCart();

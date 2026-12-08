@@ -1,53 +1,132 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" data-design="editorial">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Review your ExtraCab rear bench order.">
-  <meta name="theme-color" content="#101110">
+  <meta name="description" content="Review your Extra Cab rear seat kit, courier delivery and payment details.">
+  <meta name="theme-color" content="#282520">
   <title>Checkout | ExtraCab</title>
   <link rel="icon" href="/assets/extracab-logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/checkout/checkout.css">
   <script src="/site.js" defer></script>
+  <script type="module" src="/cookie-settings.js"></script>
   <script src="/shop.js" defer></script>
+  <script src="/checkout/checkout.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header checkout-header">
     <div class="wrap header-inner">
       <a href="/" class="brand" aria-label="ExtraCab home"><img src="/assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
-      <nav aria-label="Main navigation">
-        <a href="/shop/">Shop</a>
-        <a href="/#fitment">Fitment</a>
-        <a href="/about/">About</a>
-      </nav>
       <div class="header-tools">
-        <button class="header-enquiry" type="button" data-enquiry>Enquire</button>
-        <button class="icon-button" type="button" data-search aria-label="Search" aria-haspopup="dialog"><span class="icon-search" aria-hidden="true"></span></button>
+        <a class="footer-link" href="/shop/">Return to shop</a>
         <button class="icon-button" type="button" data-cart aria-label="Cart" aria-haspopup="dialog"><span class="icon-cart" aria-hidden="true"></span><span class="cart-count" aria-hidden="true" hidden></span></button>
       </div>
     </div>
   </header>
   <main class="wrap checkout-page section-space" id="main">
-    <h1>Checkout</h1>
-    <section id="checkout-review" aria-label="Order summary">
+    <div id="checkout-review">
+      <h1>Checkout</h1>
+      <p class="checkout-next" id="checkout-sandbox-note" hidden>Test checkout. Use sample contact and delivery details.</p>
+      <div class="checkout-payment" id="checkout-payment-result" role="status" hidden></div>
       <div id="checkout-empty" hidden>
         <p>Your cart is empty.</p>
         <a class="button button-primary" href="/shop/">Browse fitment options</a>
       </div>
-      <div id="checkout-order" hidden>
-        <h2>Order summary</h2>
-        <ul class="cart-list"></ul>
-        <p class="order-total"></p>
-        <p>Delivery is quoted separately based on your delivery address.</p>
-        <p class="checkout-note">Online payments are coming soon.</p>
-        <button class="button button-secondary" type="button" data-cart>Review cart</button>
+      <noscript><p>Enable JavaScript to review your cart, or email <a href="mailto:alex@extracab.co.za">alex@extracab.co.za</a> for a quote.</p></noscript>
+      <div class="checkout-layout" id="checkout-order" hidden>
+        <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+          <div class="checkout-summary-heading">
+            <h2 id="checkout-summary-title">Order summary</h2>
+            <button class="checkout-link" type="button" data-cart aria-haspopup="dialog">Edit cart</button>
+          </div>
+          <ul class="cart-list"></ul>
+          <dl class="checkout-totals">
+            <div><dt>Subtotal <small>incl. VAT</small></dt><dd class="checkout-subtotal"></dd></div>
+            <div><dt>Courier delivery</dt><dd>R300</dd></div>
+            <div class="checkout-total"><dt>Order total <small>incl. VAT</small></dt><dd id="checkout-grand-total"></dd></div>
+          </dl>
+          <p class="checkout-next">Flat-rate courier delivery throughout South Africa.</p>
+          <p class="checkout-help">Need help? <a href="mailto:alex@extracab.co.za">Email Extra Cab</a>.</p>
+        </aside>
+
+        <section class="checkout-flow" aria-label="Delivery and payment" hidden>
+          <ol class="checkout-steps" aria-label="Checkout steps">
+            <li aria-current="step">Delivery details</li>
+            <li>Review and payment</li>
+          </ol>
+
+          <form id="checkout-form" method="post">
+            <h2 tabindex="-1">Delivery details</h2>
+            <p class="checkout-intro">Enter the contact details and South African street address for your delivery.</p>
+            <fieldset>
+              <legend>Contact</legend>
+              <div class="checkout-fields">
+                <label class="checkout-field-wide">Full name<input name="name" autocomplete="name" maxlength="100" required></label>
+                <label>Email address<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
+                <label>Mobile number<input name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Courier address</legend>
+              <div class="checkout-fields">
+                <label class="checkout-field-wide">Street address<input name="street" autocomplete="shipping address-line1" maxlength="140" required></label>
+                <label>Suburb or complex <span>(optional)</span><input name="suburb" autocomplete="shipping address-line2" maxlength="100"></label>
+                <label>Town or city<input name="city" autocomplete="shipping address-level2" maxlength="100" required></label>
+                <label>Province
+                  <select name="province" autocomplete="shipping address-level1" required>
+                    <option value="">Select your province</option>
+                    <option>Eastern Cape</option>
+                    <option>Free State</option>
+                    <option>Gauteng</option>
+                    <option>KwaZulu-Natal</option>
+                    <option>Limpopo</option>
+                    <option>Mpumalanga</option>
+                    <option>North West</option>
+                    <option>Northern Cape</option>
+                    <option>Western Cape</option>
+                  </select>
+                </label>
+                <label>Postal code<input name="postal" autocomplete="shipping postal-code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit South African postal code." required></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Vehicle fitment</legend>
+              <label>Model and year<textarea name="vehicle" rows="2" maxlength="250" aria-describedby="checkout-vehicle-note" required></textarea></label>
+              <p id="checkout-vehicle-note" class="checkout-field-note">Enter the model and year for each vehicle you’re ordering a kit for.</p>
+            </fieldset>
+            <button class="button button-primary checkout-primary" type="submit">Review order</button>
+          </form>
+
+          <section id="checkout-confirmation" aria-labelledby="checkout-confirmation-title" hidden>
+            <h2 id="checkout-confirmation-title" tabindex="-1">Review your order</h2>
+            <p class="checkout-intro">Check your kit, delivery address and vehicle details.</p>
+            <dl class="checkout-details">
+              <div><dt>Contact</dt><dd data-checkout-detail="contact"></dd></div>
+              <div><dt>Courier address</dt><dd data-checkout-detail="address"></dd></div>
+              <div><dt>Vehicle fitment</dt><dd data-checkout-detail="vehicle"></dd></div>
+            </dl>
+            <p class="checkout-intro">Read our <a href="/terms/">Terms &amp; Conditions</a> and <a href="/privacy/">Privacy Policy</a>.</p>
+            <section class="checkout-payment" aria-labelledby="checkout-payment-title">
+              <h3 id="checkout-payment-title">Payfast payment</h3>
+              <p id="checkout-payment-status" role="status">Checking payment availability.</p>
+              <button class="button button-primary checkout-primary" id="checkout-pay" type="button" hidden>Continue to Payfast</button>
+            </section>
+            <button class="button button-secondary" type="button" id="checkout-edit">Edit delivery details</button>
+          </section>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
+      <nav class="footer-policies" aria-label="Policies">
+        <a class="footer-link" href="/terms/">Terms &amp; Conditions</a>
+        <a class="footer-link" href="/privacy/">Privacy Policy</a>
+        <button class="footer-link" type="button" data-cookie-settings aria-haspopup="dialog" hidden>Cookie settings</button>
+      </nav>
       <a class="footer-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>

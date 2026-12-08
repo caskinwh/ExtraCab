@@ -13,7 +13,6 @@
 .kit-photo-gallery { overflow: hidden; border: 1px solid var(--line); border-radius: var(--corner); }
 .kit-photo-gallery > img { width: 100%; aspect-ratio: 1.22; object-fit: cover; }
 .kit-photo-gallery .vehicle-detail-media { aspect-ratio: 1.22; max-height: none; }
-.kit-photo-gallery .vehicle-detail-media:focus-visible { outline-offset: -4px; }
 .kit-photo-gallery .vehicle-view-controls { border-bottom: 0; }
 
 .kit-specs {

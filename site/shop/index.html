@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en-ZA">
+<html lang="en-ZA" data-design="editorial">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse Extra Cab accessories by vehicle. Shop Ford Ranger SuperCab rear seat kits and preview the Toyota Hilux Xtra Cab and Isuzu D-MAX Extended Cab range.">
-  <meta name="theme-color" content="#101110">
+  <meta name="theme-color" content="#282520">
   <title>Shop by Bakkie | Extra Cab</title>
   <link rel="icon" href="/assets/extracab-logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="/styles.css">
   <script src="/site.js" defer></script>
+  <script type="module" src="/cookie-settings.js"></script>
   <script src="/shop.js" defer></script>
 </head>
 <body id="top">
@@ -18,7 +19,7 @@
       <a href="/" class="brand" aria-label="ExtraCab home"><img src="/assets/extracab-logo.jpg" width="1280" height="426" alt=""></a>
       <nav aria-label="Main navigation">
         <a href="/shop/" aria-current="page">Shop</a>
-        <a href="/#fitment">Fitment</a>
+        <a href="/compatibility/">Compatible Vehicles</a>
         <a href="/about/">About</a>
       </nav>
       <div class="header-tools">
@@ -33,9 +34,9 @@
       <h1>Shop by bakkie</h1>
       <ul class="shop-grid">
         <li>
-          <a class="shop-card" href="/rear-bench/ford-ranger-supercab/">
+          <a class="shop-card" href="/rear-bench/?vehicle=ranger">
             <span class="shop-card-photo">
-              <img src="/assets/lineup/ranger-white.webp" width="1440" height="780" alt="">
+              <img src="/assets/lineup/ranger-white-clean.webp" width="1440" height="780" alt="">
             </span>
             <span class="shop-card-copy">
               <strong>Ford Ranger SuperCab</strong>
@@ -44,9 +45,9 @@
           </a>
         </li>
         <li>
-          <a class="shop-card" href="/rear-bench/toyota-hilux-xtra-cab/">
+          <a class="shop-card" href="/rear-bench/?vehicle=hilux">
             <span class="shop-card-photo">
-              <img src="/assets/lineup/hilux-white.webp" width="1440" height="780" alt="">
+              <img src="/assets/lineup/hilux-white-clean.webp" width="1440" height="780" alt="">
             </span>
             <span class="shop-card-copy">
               <strong>Toyota Hilux Xtra Cab</strong>
@@ -55,7 +56,7 @@
           </a>
         </li>
         <li>
-          <a class="shop-card" href="/rear-bench/isuzu-d-max-extended-cab/">
+          <a class="shop-card" href="/rear-bench/?vehicle=d-max">
             <span class="shop-card-photo">
               <img src="/assets/lineup/dmax-white.webp" width="1440" height="780" alt="">
             </span>
@@ -70,6 +71,11 @@
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
+      <nav class="footer-policies" aria-label="Policies">
+        <a class="footer-link" href="/terms/">Terms &amp; Conditions</a>
+        <a class="footer-link" href="/privacy/">Privacy Policy</a>
+        <button class="footer-link" type="button" data-cookie-settings aria-haspopup="dialog" hidden>Cookie settings</button>
+      </nav>
       <a class="footer-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
