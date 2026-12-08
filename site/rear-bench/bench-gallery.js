@@ -6,7 +6,7 @@ const kitVehicles = {
   },
   hilux: {
     name: 'Toyota Hilux', cab: 'Xtra Cab', product: '/rear-bench/toyota-hilux-xtra-cab/',
-    exterior: '/assets/lineup/hilux-white.webp', width: 1440, height: 780,
+    exterior: '/assets/lineup/hilux-white-clean.webp', width: 1440, height: 780,
     doors: 'hilux-current-doors', focus: 51, make: 'Toyota', model: 'Hilux',
   },
   'd-max': {
@@ -30,7 +30,7 @@ function createBenchGallery(container, vehicle, id) {
   const initialImage = container.querySelector('img') || new Image();
   container.replaceChildren();
   container.insertAdjacentHTML('afterbegin', `
-    <div class="vehicle-detail-media" id="${id}" tabindex="0" aria-label="Bench image">
+    <div class="vehicle-detail-media" id="${id}">
       <span class="vehicle-render-label"></span>
       <p class="vehicle-view-status" role="status"></p>
     </div>
@@ -51,8 +51,6 @@ function createBenchGallery(container, vehicle, id) {
   let activeView = 0;
   let revision = 0;
   let variant = 'standard';
-  let swipeStart;
-  let lastWheel = -Infinity;
 
   const frames = [{
     file: vehicle.doors, caption: 'Doors open', focus: vehicle.focus, illustration: true,
@@ -106,38 +104,6 @@ function createBenchGallery(container, vehicle, id) {
   container.querySelectorAll('[data-step]').forEach((button) => {
     button.addEventListener('click', () => moveView(Number(button.dataset.step)));
   });
-
-  (dialog || container).addEventListener('keydown', (event) => {
-    if (event.target.closest('select, input, textarea') || event.altKey ||
-      (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft')) return;
-    event.preventDefault();
-    moveView(event.key === 'ArrowRight' ? 1 : -1);
-  });
-
-  media.addEventListener('wheel', (event) => {
-    if (event.ctrlKey) return;
-    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-    if (!delta) return;
-    event.preventDefault();
-    const now = performance.now();
-    if (now - lastWheel > 180) moveView(Math.sign(delta));
-    lastWheel = now;
-  }, { passive: false });
-
-  media.addEventListener('pointerdown', (event) => {
-    if (event.isPrimary && event.pointerType === 'touch') {
-      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    }
-  });
-
-  media.addEventListener('pointerup', (event) => {
-    if (swipeStart?.id !== event.pointerId) return;
-    const dx = event.clientX - swipeStart.x;
-    const dy = event.clientY - swipeStart.y;
-    swipeStart = undefined;
-    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.4)) moveView(dx < 0 ? 1 : -1);
-  });
-  media.addEventListener('pointercancel', () => { swipeStart = undefined; });
 
   return {
     reset() {

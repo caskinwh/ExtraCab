@@ -88,7 +88,6 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   max-height: min(48vh, 455px);
-  touch-action: pan-y pinch-zoom;
 }
 
 .vehicle-view-image {

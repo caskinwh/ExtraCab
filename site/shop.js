@@ -1,5 +1,14 @@
 const benchFitments = {
-  'ranger-supercab-2016': { label: 'Ford Ranger SuperCab (2016 onwards)', optionLabel: 'Ranger SuperCab · 2016 onwards' },
+  'ranger-t6-2012': { vehicle: 'ranger', label: 'Ford Ranger T6 SuperCab (2012–2022)' },
+  'ranger-next-gen-2023': { vehicle: 'ranger', label: 'Next-Generation Ford Ranger SuperCab (2023 onwards)' },
+  'hilux-8th-gen-2016': { vehicle: 'hilux', label: '8th-generation Toyota Hilux Xtra Cab (GD-6, 2016–2026)' },
+  'hilux-9th-gen-2026': { vehicle: 'hilux', label: '9th-generation Toyota Hilux Xtra Cab (2026 onwards)' },
+  'isuzu-kb-d-max-2013': { vehicle: 'd-max', label: 'Isuzu KB & D-MAX Extended Cab (2013–2021)' },
+  'isuzu-d-max-2022': { vehicle: 'd-max', label: 'Current-generation Isuzu D-MAX Extended Cab (2022 onwards)' },
+  // Keep kits already saved in carts available at checkout.
+  'ranger-supercab-2016': { vehicle: 'ranger', label: 'Ford Ranger SuperCab (2016 onwards)', legacy: true },
+  'hilux-xtra-cab': { vehicle: 'hilux', label: 'Toyota Hilux Xtra Cab', legacy: true },
+  'd-max-extended-cab': { vehicle: 'd-max', label: 'Isuzu D-MAX Extended Cab', legacy: true },
 };
 
 const benchVariants = {
@@ -13,6 +22,7 @@ function formatRand(price) {
 
 const searchPages = [
   { title: 'Shop by bakkie', summary: 'Browse rear seat kits by vehicle', href: '/shop/', terms: 'ford ranger toyota hilux isuzu d-max accessories' },
+  { title: 'Compatible vehicles', summary: 'Check model generations and years for all three bakkies', href: '/compatibility/', terms: 'fitment ford ranger t6 toyota hilux gd-6 isuzu kb d-max' },
   { title: 'ExtraCab rear bench', summary: 'Product overview', href: '/rear-bench/', terms: 'seat upholstery padded extended cab bakkie' },
   { title: 'Ford Ranger SuperCab Rear Seat Kits', summary: 'Product features, fitment and nationwide delivery', href: '/rear-bench/ford-ranger-supercab/', terms: 'velcro cushions backrest next-generation safety' },
   { title: 'Ford Ranger fitment', summary: 'Preview rear bench upholstery for the SuperCab', href: '/rear-bench/?vehicle=ranger', terms: 'compatibility year model rear bench fitment bakkie' },
@@ -76,7 +86,7 @@ searchResults.addEventListener('click', (event) => {
   if (event.target.closest('a')) searchDialog.close();
 });
 
-document.querySelector('[data-search]').addEventListener('click', () => {
+document.querySelector('[data-search]')?.addEventListener('click', () => {
   updateSearch();
   searchDialog.showModal();
   searchInput.focus();
@@ -116,8 +126,10 @@ function orderLine(item, editable) {
   const name = document.createElement('strong');
   const fitment = document.createElement('small');
   const pricing = document.createElement('small');
+  const fitmentLabel = benchFitments[item.fitment].label;
+  const cartItemLabel = `${variant.name} for ${fitmentLabel}`;
   name.textContent = variant.name;
-  fitment.textContent = benchFitments[item.fitment].label;
+  fitment.textContent = fitmentLabel;
   pricing.textContent = `${item.quantity} × ${formatRand(variant.price)}`;
   if (variant.priceNote) pricing.textContent += ` · ${variant.priceNote}`;
   label.append(name, fitment, pricing);
@@ -129,30 +141,64 @@ function orderLine(item, editable) {
   actions.append(amount);
 
   if (editable) {
+    const quantity = document.createElement('div');
+    quantity.className = 'cart-quantity';
+    quantity.setAttribute('role', 'group');
+    quantity.setAttribute('aria-label', `Quantity for ${cartItemLabel}`);
+
+    const count = document.createElement('span');
+    count.textContent = item.quantity;
+
+    const controls = [-1, 1].map((change) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = change === -1 ? '−' : '+';
+      button.setAttribute('aria-label', `${change === -1 ? 'Decrease' : 'Increase'} quantity of ${cartItemLabel}`);
+      button.dataset.cartQuantity = change;
+      button.disabled = change === -1 && item.quantity === 1;
+      button.addEventListener('click', () => {
+        const current = storageAvailable ? readCart() : cart;
+        const index = current.findIndex(({ fitment, variant }) => fitment === item.fitment && variant === item.variant);
+        if (index === -1) return;
+        current[index] = { ...current[index], quantity: Math.max(1, current[index].quantity + change) };
+        saveCart(current);
+        const updatedRow = cartList.children[index];
+        const nextControl = updatedRow.querySelector(`[data-cart-quantity="${change}"]:enabled`)
+          ?? updatedRow.querySelector('[data-cart-quantity="1"]');
+        nextControl.focus();
+      });
+      return button;
+    });
+    quantity.append(controls[0], count, controls[1]);
+
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.textContent = 'Remove';
-    remove.setAttribute('aria-label', `Remove ${variant.name}`);
+    remove.setAttribute('aria-label', `Remove ${cartItemLabel}`);
     remove.addEventListener('click', () => {
       const current = storageAvailable ? readCart() : cart;
       saveCart(current.filter(({ fitment, variant }) => fitment !== item.fitment || variant !== item.variant));
       cartDialog.querySelector('.close').focus();
     });
-    actions.append(remove);
+    actions.append(quantity, remove);
   }
 
   row.append(label, actions);
   return row;
 }
 
+function cartSubtotal(items) {
+  return items.reduce((sum, item) => sum + benchVariants[item.variant].price * item.quantity, 0);
+}
+
 function updateCart() {
   const itemCount = cart.reduce((count, item) => count + item.quantity, 0);
-  const amount = cart.reduce((sum, item) => sum + benchVariants[item.variant].price * item.quantity, 0);
+  const amount = cartSubtotal(cart);
   const subtotal = `Subtotal ${formatRand(amount)}`;
 
   cartCount.hidden = !itemCount;
   cartCount.textContent = itemCount;
-  cartNote.textContent = !itemCount ? 'Your cart is empty.' : storageAvailable ? '' : 'Enable browser storage to continue to checkout.';
+  cartNote.textContent = !itemCount ? 'Your cart is empty.' : storageAvailable ? 'Prices include VAT. Review courier delivery at checkout.' : 'Enable browser storage to continue to checkout.';
   cartList.replaceChildren(...cart.map((item) => orderLine(item, true)));
   cartTotal.hidden = !itemCount;
   cartTotal.textContent = subtotal;
@@ -162,7 +208,8 @@ function updateCart() {
     checkoutPage.querySelector('#checkout-empty').hidden = Boolean(itemCount);
     checkoutPage.querySelector('#checkout-order').hidden = !itemCount;
     checkoutPage.querySelector('.cart-list').replaceChildren(...cart.map((item) => orderLine(item, false)));
-    checkoutPage.querySelector('.order-total').textContent = subtotal;
+    checkoutPage.querySelector('.checkout-subtotal').textContent = formatRand(amount);
+    checkoutPage.dispatchEvent(new CustomEvent('carttotalchange', { detail: amount }));
   }
 }
 
