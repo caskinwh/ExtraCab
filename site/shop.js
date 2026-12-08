@@ -1,16 +1,10 @@
-const catalogModels = [
-  { make: 'Ford', model: 'Ranger', cab: 'SuperCab' },
-  { make: 'Isuzu', model: 'D-Max', cab: 'Extended Cab' },
-  { make: 'Toyota', model: 'Hilux', cab: 'Xtra Cab' },
-];
-
 const benchFitments = {
-  'ranger-supercab-2016': { model: 'Ranger', label: 'Ford Ranger SuperCab (2016 onwards)', optionLabel: 'Ranger SuperCab · 2016 onwards' },
+  'ranger-supercab-2016': { label: 'Ford Ranger SuperCab (2016 onwards)', optionLabel: 'Ranger SuperCab · 2016 onwards' },
 };
 
 const benchVariants = {
   standard: { name: 'Standard black rear bench', optionLabel: 'Standard black', price: 3500, priceNote: 'Includes VAT' },
-  luxury: { name: 'Luxury leather brown rear bench', optionLabel: 'Luxury leather brown', price: 5000, priceNote: '' },
+  luxury: { name: 'Luxury leather brown rear bench', optionLabel: 'Luxury leather brown', price: 5000, priceNote: 'Includes VAT' },
 };
 
 function formatRand(price) {
@@ -18,25 +12,20 @@ function formatRand(price) {
 }
 
 const searchPages = [
+  { title: 'Shop by bakkie', summary: 'Browse rear seat kits by vehicle', href: '/shop/', terms: 'ford ranger toyota hilux isuzu d-max accessories' },
   { title: 'ExtraCab rear bench', summary: 'Product overview', href: '/rear-bench/', terms: 'seat upholstery padded extended cab bakkie' },
   { title: 'Ford Ranger SuperCab Rear Seat Kits', summary: 'Product features, fitment and nationwide delivery', href: '/rear-bench/ford-ranger-supercab/', terms: 'velcro cushions backrest next-generation safety' },
-  { title: 'Vehicle fitment', summary: 'Choose your bakkie', href: '/rear-bench/#choose-bakkie', terms: 'compatibility year model' },
-  ...catalogModels.map(({ make, model, cab }) => ({
-    title: `${make} ${model}`,
-    summary: cab,
-    href: `/rear-bench/?vehicle=${model.toLowerCase()}`,
-    terms: 'rear bench fitment bakkie extended cab',
-  })),
-  { title: 'Rear bench photos', summary: 'See the installed bench', href: '/rear-bench/photos/', terms: 'upholstery gallery stitching black photo' },
-  { title: 'Why the Rear Bench?', summary: 'Road trips, friends, dogs and golf gear', href: '/rear-bench/#bench-uses', terms: 'benefits luggage passengers animals pets clubs' },
-  { title: 'About ExtraCab', summary: 'Why we make accessories for extended-cab bakkies', href: '/about/', terms: 'company information' },
+  { title: 'Ford Ranger fitment', summary: 'Preview rear bench upholstery for the SuperCab', href: '/rear-bench/?vehicle=ranger', terms: 'compatibility year model rear bench fitment bakkie' },
+  { title: 'Toyota Hilux Xtra Cab Rear Seat Kits', summary: 'Product details, photos and fitment', href: '/rear-bench/toyota-hilux-xtra-cab/', terms: 'configurator upholstery velcro cushions backrest safety' },
+  { title: 'Isuzu D-MAX Extended Cab Rear Seat Kits', summary: 'Product details, photos and fitment', href: '/rear-bench/isuzu-d-max-extended-cab/', terms: 'configurator upholstery velcro cushions backrest safety' },
+  { title: 'About ExtraCab', summary: 'The Extra Cab story', href: '/about/', terms: 'company information' },
 ];
 
 document.body.insertAdjacentHTML('beforeend', `
   <dialog id="site-search" aria-labelledby="site-search-title">
     <button class="close" type="button" aria-label="Close search">×</button>
     <h2 id="site-search-title">Search</h2>
-    <label>Search ExtraCab<input id="search-query" type="search" placeholder="Try Hilux, photos or fitment" autocomplete="off"></label>
+    <label>Search ExtraCab<input id="search-query" type="search" placeholder="Try Ranger, photos or fitment" autocomplete="off"></label>
     <p id="search-status" role="status"></p>
     <ul class="shop-results"></ul>
   </dialog>
@@ -47,7 +36,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <ul class="cart-list"></ul>
     <p class="order-total" id="cart-total" hidden></p>
     <div class="cart-actions">
-      <a class="button button-secondary" href="/rear-bench/#choose-bakkie">Browse fitment options</a>
+      <a class="button button-secondary" href="/shop/">Browse fitment options</a>
       <a class="button button-primary" id="cart-checkout" href="/checkout/" hidden>Checkout</a>
     </div>
   </dialog>

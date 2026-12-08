@@ -1,3 +1,23 @@
+if (new URLSearchParams(location.search).get('design') === 'editorial') {
+  document.documentElement.dataset.design = 'editorial';
+
+  const preserveDesign = (link) => {
+    if (!link || link.origin !== location.origin || link.hasAttribute('download') ||
+        link.getAttribute('href').startsWith('#')) return;
+
+    const destination = new URL(link.href);
+    if (destination.searchParams.has('design')) return;
+    destination.searchParams.set('design', 'editorial');
+    link.href = destination.href;
+  };
+
+  document.querySelectorAll('a[href]').forEach(preserveDesign);
+  // The shop builds search results and checkout links after this script runs.
+  for (const eventType of ['click', 'auxclick']) {
+    document.addEventListener(eventType, (event) => preserveDesign(event.target.closest?.('a[href]')), true);
+  }
+}
+
 document.body.insertAdjacentHTML('beforeend', `
 <dialog id="enquiry" aria-labelledby="enquiry-title">
     <form id="enquiry-form">
@@ -5,12 +25,12 @@ document.body.insertAdjacentHTML('beforeend', `
       <h2 id="enquiry-title">Prepare an enquiry.</h2>
       <p class="dialog-intro">Add your bakkie’s details to create a message you can copy and share.</p>
       <div class="field-row">
-        <label>Make<input name="make" placeholder="e.g. Toyota" required maxlength="60"></label>
-        <label>Model<input name="model" placeholder="e.g. Hilux" required maxlength="60"></label>
+        <label>Make<input name="make" placeholder="e.g. Ford" required maxlength="60"></label>
+        <label>Model<input name="model" placeholder="e.g. Ranger" required maxlength="60"></label>
       </div>
       <div class="field-row">
         <label>Model year<input name="year" placeholder="e.g. 2022" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required title="Enter a four-digit model year"></label>
-        <label>Cab or trim <span>(optional)</span><input name="cab" placeholder="e.g. Xtra Cab" maxlength="90"></label>
+        <label>Cab or trim <span>(optional)</span><input name="cab" placeholder="e.g. SuperCab" maxlength="90"></label>
       </div>
       <label>Rear cab details <span>(optional)</span><textarea name="notes" rows="2" maxlength="600" placeholder="Existing seats, storage or modifications"></textarea></label>
       <button class="button button-primary form-submit" type="submit">Create enquiry <span aria-hidden="true">→</span></button>

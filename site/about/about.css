@@ -1,46 +1,27 @@
 .about-hero {
   display: grid;
-  grid-template-columns: .83fr 1fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.8rem, 5.5vw, 5rem);
 }
 
-.about-intro h1, .about-benefits h2, .about-fitment h2 { text-wrap: balance; }
-.about-intro h1 { font-size: clamp(3.15rem, 5.6vw, 6rem); }
-.about-intro h1 em { color: var(--accent); font-style: normal; }
-.about-intro > p:not(.eyebrow) { max-width: 410px; margin-top: 1rem; color: var(--muted); }
-.about-intro .text-link { margin-top: 1.15rem; }
+.about-intro h1 { font-size: clamp(2.55rem, 5.2vw, 5.4rem); text-wrap: balance; }
+.about-intro p:not(.eyebrow), .about-story p { max-width: 590px; margin-top: .9rem; color: var(--muted); }
 .about-photo img { object-position: center 54%; }
 
-.about-benefits {
+.about-story {
   padding-block: clamp(2.6rem, 5vw, 4.6rem);
   background: var(--surface);
-  border-top: 1px solid var(--line);
+  border-block: 1px solid var(--line);
 }
 
-.about-benefits h2, .about-fitment h2 { font-size: clamp(2.6rem, 4.45vw, 4.15rem); }
+.about-story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.7rem, 5vw, 5rem); }
+.about-story h2 { font-size: clamp(1.7rem, 3.3vw, 3rem); text-wrap: balance; }
 
-.benefit-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3.7vw, 3.25rem);
-  list-style: none;
-  margin: 1.6rem 0 0;
-  padding: 0;
-}
-
-.benefit-grid li { border-top: 2px solid var(--accent); padding-top: .9rem; }
-.benefit-grid h3 { margin: 0; font: 700 clamp(1.45rem, 2.2vw, 2.1rem)/1.05 var(--display); }
-.benefit-grid p { margin-top: .6rem; color: var(--muted); font-size: .92rem; }
-
-.about-fitment {
-  padding-block: clamp(2.3rem, 4.75vw, 4rem);
-  background: var(--background);
-}
-
+.about-fitment { padding-block: clamp(2rem, 4.5vw, 4rem); }
 .about-fitment-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-.about-fitment-inner p { max-width: 570px; margin-top: .55rem; color: var(--muted); }
+.about-fitment-inner p { max-width: 590px; font-size: clamp(1rem, 1.7vw, 1.3rem); font-weight: 700; }
 
 @media (max-width: 690px) {
-  .about-hero, .benefit-grid { grid-template-columns: 1fr; }
+  .about-hero, .about-story-grid { grid-template-columns: 1fr; }
 }

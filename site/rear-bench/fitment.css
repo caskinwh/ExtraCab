@@ -1,31 +1,14 @@
-.vehicle-section { padding-block: clamp(2.15rem, 4vw, 3.6rem); }
-
-.vehicle-section-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .25rem 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.15rem;
-}
-
-.vehicle-section-heading h2 { font-size: clamp(2.2rem, 4vw, 3.75rem); }
-.vehicle-section-heading p, .vehicle-note { color: var(--muted); font-size: .84rem; }
-
-.vehicle-grid {
+.vehicle-section {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.8rem, 1.7vw, 1.6rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4.25rem);
+  padding-block: clamp(2.4rem, 5vw, 4.5rem);
 }
 
 .vehicle-card {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  display: block;
   width: 100%;
-  height: 100%;
   padding: 0;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -43,59 +26,49 @@
   background: var(--frame);
 }
 
+.vehicle-media {
+  --exterior-scale: 1.2;
+  --exterior-offset-y: 0%;
+  background: var(--vehicle-hero-background);
+}
+
+/* The Hilux and D-MAX cutouts have less transparent padding than the Ranger. */
+.vehicle-card:is([data-vehicle="hilux"], [data-vehicle="d-max"]) .vehicle-media {
+  --exterior-scale: .87;
+  --exterior-offset-y: -2%;
+}
+
 .vehicle-media img {
   width: 100%;
   height: auto;
   aspect-ratio: 1.5;
-  object-fit: cover;
+  object-fit: contain;
+  transform:
+    translateY(var(--exterior-offset-y))
+    scale(calc(var(--exterior-scale) * var(--exterior-hover-scale, 1)));
+  transition: transform .25s ease;
 }
 
-.vehicle-media img { transition: transform .25s ease; }
-
-.vehicle-info {
-  display: block;
-  padding: .95rem clamp(.7rem, 1.5vw, 1.25rem);
-  border-top: 2px solid transparent;
-  transition: border-color .2s ease;
-}
-
-.vehicle-name {
-  display: block;
-  font: 700 clamp(1.5rem, 2.8vw, 2.45rem)/1.12 var(--display);
-  letter-spacing: -.045em;
-}
-
-.vehicle-cab {
-  display: block;
-  margin-top: .28rem;
-  color: var(--muted);
-  font-size: .72rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.vehicle-price { display: block; margin-top: .45rem; color: var(--accent); font-size: .9rem; font-weight: 700; }
+.vehicle-info h1 { font-size: clamp(2rem, 3.8vw, 3.45rem); }
+.vehicle-info p { max-width: 420px; margin-top: .78rem; color: var(--muted); }
+.vehicle-info .vehicle-price { color: var(--accent); font-size: 1.15rem; font-weight: 700; }
+.vehicle-section-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.2rem; }
 
 .vehicle-card:focus-visible {
   border-color: var(--accent);
   outline-offset: 3px;
 }
 
-.vehicle-card:focus-visible .vehicle-info { border-color: var(--accent); }
-
 @media (hover: hover) {
   .vehicle-card:hover {
+    --exterior-hover-scale: 1.04;
     transform: translateY(-7px);
     border-color: var(--accent);
     box-shadow: 0 12px 24px rgba(0, 0, 0, .38);
   }
-
-  .vehicle-card:hover .vehicle-media img { transform: scale(1.045); }
-  .vehicle-card:hover .vehicle-info { border-color: var(--accent); }
 }
 
-.vehicle-note { margin-top: 1.1rem; }
-.kit-details-link { margin-top: .2rem; color: var(--accent); }
+.kit-details-link { color: var(--accent); }
 .product-detail-link { color: var(--accent); text-decoration: underline; text-underline-offset: .17em; }
 
 #vehicle-detail {
@@ -111,7 +84,6 @@
 }
 
 .vehicle-detail-media {
-  --cab-zoom: 1.08;
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 2;
@@ -120,6 +92,8 @@
 }
 
 .vehicle-view-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -127,24 +101,6 @@
 }
 
 .vehicle-view-image[hidden] { display: none; }
-
-.vehicle-paint-layer { position: absolute; background-size: 100% 100%; pointer-events: none; }
-.vehicle-paint-layer[data-paint="blue"] { filter: grayscale(1) brightness(.46) sepia(.3) hue-rotate(157deg) saturate(1.7); }
-.vehicle-paint-layer[data-paint="black"] { filter: grayscale(1) brightness(.25); }
-
-[data-view="cab"] .vehicle-view-image {
-  transform-origin: var(--cab-x) var(--cab-y);
-  transform: scale(var(--cab-zoom));
-}
-
-[data-view="cab"][data-zoom="play"] .vehicle-view-image {
-  animation: cab-push-in 1.15s cubic-bezier(.33, .04, .24, 1) both;
-}
-
-@keyframes cab-push-in {
-  from { transform: scale(1); }
-  to { transform: scale(var(--cab-zoom)); }
-}
 
 .vehicle-render-label {
   position: absolute;
@@ -161,8 +117,8 @@
   pointer-events: none;
 }
 
-#vehicle-view-status:empty { display: none; }
-#vehicle-view-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; color: var(--muted); font-size: .85rem; pointer-events: none; }
+.vehicle-view-status:empty { display: none; }
+.vehicle-view-status { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; color: var(--muted); font-size: .85rem; pointer-events: none; }
 
 .vehicle-view-controls {
   display: grid;
@@ -200,28 +156,15 @@
 .vehicle-view-position span { display: block; margin-top: .1rem; color: var(--muted); font-size: .73rem; }
 
 .vehicle-detail-copy { padding: clamp(1.2rem, 3.6vw, 2rem); }
-.vehicle-detail-copy .section-kicker { margin-bottom: .55rem; }
+.vehicle-cab-label { margin-top: .55rem; color: var(--accent); }
 .vehicle-detail-copy h2 { padding-right: 0; }
 .vehicle-detail-copy p:not(.eyebrow) { color: var(--muted); margin-top: .55rem; }
 .vehicle-detail-copy .button { margin-top: 1rem; }
 
-.vehicle-colours { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin: .75rem 0; }
-.vehicle-colours[hidden] { display: none; }
-.vehicle-colours dt { color: var(--muted); font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-.vehicle-colours dd { display: flex; align-items: center; gap: .4rem; margin: .1rem 0 0; font-size: .86rem; }
-.vehicle-colours dd > span:first-child { height: 14px; width: 14px; border: 1px solid var(--control-line); border-radius: 50%; }
-.upholstery-swatch { background: #252424; }
-
-.vehicle-colour-options:not([hidden]) {
-  display: grid;
-  grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
-  gap: .65rem;
-  margin-top: .8rem;
-}
-
-.vehicle-colour-options label { min-width: 0; margin: 0; }
-.vehicle-colour-options select { min-height: 44px; font-size: .88rem; }
-.vehicle-colour-options #upholstery-preview-note { grid-column: 1 / -1; margin-top: 0; font-size: .8rem; }
+.vehicle-upholstery { max-width: 26rem; margin-top: .9rem; }
+.vehicle-upholstery label { margin: 0; }
+.vehicle-upholstery select { min-height: 44px; font-size: .88rem; }
+.vehicle-upholstery #upholstery-preview-note { font-size: .8rem; }
 
 #vehicle-purchase {
   border-top: 1px solid var(--line);
@@ -234,26 +177,25 @@
 .purchase-price strong { color: var(--accent); font-size: 1.5rem; }
 .purchase-price span { font-size: .85rem; }
 .purchase-guidance { margin-bottom: .85rem; font-size: .85rem; }
+.purchase-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .25rem; }
 .purchase-options { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+#vehicle-purchase [hidden] { display: none; }
 .purchase-options label { min-width: 0; margin: 0; }
 .purchase-options select { min-height: 44px; font-size: .88rem; }
 
 @media (max-width: 710px) {
-  .vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vehicle-section { grid-template-columns: 1fr; }
+  .vehicle-info { grid-row: 1; }
 }
 
 @media (max-width: 490px) {
-  .vehicle-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .vehicle-name { font-size: 2rem; }
   .vehicle-detail-media { aspect-ratio: 4 / 3; }
   .purchase-options { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 360px) {
-  .vehicle-colour-options:not([hidden]) { grid-template-columns: 1fr; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .vehicle-card:hover, .vehicle-card:hover .vehicle-media img { transform: none; }
-  [data-view="cab"][data-zoom="play"] .vehicle-view-image { animation: none; }
+  .vehicle-card:hover {
+    --exterior-hover-scale: 1;
+    transform: none;
+  }
 }
