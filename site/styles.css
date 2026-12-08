@@ -192,6 +192,7 @@ h1, h2 {
 .fitment-grid { display: grid; grid-template-columns: 1fr .88fr; align-items: center; gap: clamp(1.7rem, 6vw, 6rem); }
 
 .fitment .button { margin-top: 1.5rem; }
+.fitment .text-link { display: table; margin-top: .6rem; color: var(--accent); }
 
 .fitment-list { margin: 0; }
 .fitment-list div { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }

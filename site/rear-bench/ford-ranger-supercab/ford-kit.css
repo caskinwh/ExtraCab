@@ -1,0 +1,47 @@
+.ford-kit-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(1.8rem, 5vw, 5rem);
+}
+
+.ford-kit-intro h1 { max-width: 730px; text-wrap: balance; }
+.ford-kit-intro p { max-width: 590px; margin-top: .85rem; color: var(--muted); }
+.ford-kit-intro .ford-kit-lead { margin-top: 1.25rem; color: var(--text); font-weight: 700; }
+.ford-kit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.1rem; margin-top: 1.55rem; }
+
+.ford-kit-photo { position: relative; overflow: hidden; background: var(--frame); border-radius: var(--corner); }
+.ford-kit-photo img { width: 100%; height: auto; aspect-ratio: 1.08; object-fit: cover; object-position: center 58%; }
+.ford-kit-photo figcaption {
+  position: absolute;
+  bottom: .65rem;
+  left: .65rem;
+  padding: .3rem .55rem;
+  background: var(--frame);
+  color: var(--text);
+  font-size: .72rem;
+}
+
+.ford-kit-specs, .ford-kit-other {
+  padding-block: clamp(2rem, 4.3vw, 4.25rem);
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.ford-kit-spec-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(1.7rem, 4.5vw, 4.75rem); }
+.ford-kit-specs h2, .ford-kit-safety h2, .ford-kit-other h2 { font-size: clamp(1.6rem, 3vw, 2.7rem); }
+.ford-kit-feature-list { list-style: none; margin: 1.1rem 0 0; padding: 0; }
+.ford-kit-feature-list li { padding: .6rem 0; border-top: 1px solid var(--line); }
+.ford-kit-feature-list li:last-child { border-bottom: 1px solid var(--line); }
+.ford-kit-details p, .ford-kit-safety p, .ford-kit-other p { margin-top: .8rem; color: var(--muted); }
+
+.ford-kit-safety { padding-block: clamp(2.35rem, 4.6vw, 4.5rem); }
+.ford-kit-safety h2 { padding-left: .8rem; border-left: 3px solid var(--accent); }
+.ford-kit-safety p { max-width: 850px; }
+.ford-kit-safety strong { color: var(--text); }
+
+.ford-kit-other ul { display: flex; flex-wrap: wrap; gap: .55rem 1.5rem; margin: .7rem 0 1rem; padding: 0; list-style: none; }
+
+@media (max-width: 700px) {
+  .ford-kit-intro, .ford-kit-spec-grid { grid-template-columns: 1fr; }
+}

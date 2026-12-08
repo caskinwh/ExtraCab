@@ -19,6 +19,7 @@ function formatRand(price) {
 
 const searchPages = [
   { title: 'ExtraCab rear bench', summary: 'Product overview', href: '/rear-bench/', terms: 'seat upholstery padded extended cab bakkie' },
+  { title: 'Ford Ranger SuperCab Rear Seat Kits', summary: 'Product features, fitment and nationwide delivery', href: '/rear-bench/ford-ranger-supercab/', terms: 'velcro cushions backrest next-generation safety' },
   { title: 'Vehicle fitment', summary: 'Choose your bakkie', href: '/rear-bench/#choose-bakkie', terms: 'compatibility year model' },
   ...catalogModels.map(({ make, model, cab }) => ({
     title: `${make} ${model}`,
