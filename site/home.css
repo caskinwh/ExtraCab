@@ -22,13 +22,12 @@
 .home-page > .site-footer { grid-area: 5 / 1; }
 
 .hero {
-  --hero-shade: linear-gradient(90deg, #131410ee, #181610ba 34%, transparent 72%);
   position: relative;
   display: grid;
   align-content: center;
   isolation: isolate;
   overflow: hidden;
-  background: #2d281e;
+  background: var(--background);
 }
 
 .hero::before {
@@ -37,9 +36,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(0deg, var(--frame), transparent 29%),
-    var(--hero-shade),
-    url("/assets/lineup/kalahari.webp") center 54% / cover;
+    linear-gradient(0deg, var(--fitment-cream, var(--surface)), transparent 14%),
+    linear-gradient(90deg, var(--background) 0 32%, #2a2928 42% 100%);
 }
 
 .hero-a11y {
@@ -57,7 +55,7 @@
 .hero-slide {
   display: grid;
   grid-area: 1 / 1;
-  grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr);
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
   align-items: center;
   gap: clamp(.8rem, 2.5vw, 2rem);
   min-height: clamp(420px, 39vw, 590px);
@@ -90,19 +88,32 @@
   color: var(--text);
 }
 
+.hero-visual {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
 .hero-vehicle {
-  align-self: end;
   width: 100%;
   height: auto;
-  margin-bottom: clamp(.45rem, 3.4vw, 3.05rem);
-  filter: drop-shadow(0 12px 13px #130d0c99);
-  pointer-events: none;
+}
+
+.hero-visual figcaption {
+  display: inline-block;
+  position: relative;
+  margin-top: .55rem;
+  padding: .25rem .55rem;
+  border-radius: var(--corner);
+  background: #282520;
+  color: #fcf8f0;
+  font-size: .75rem;
 }
 
 .hero-controls {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -178,8 +189,23 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-slide { transition: opacity .32s ease; }
-  .hero-slide[hidden] { transition: opacity .32s ease, visibility 0s .32s; }
+  .hero { --hero-fade-duration: .24s; }
+  .hero-slide { position: relative; }
+  .hero-slide:not([hidden]) { z-index: 1; }
+  .hero-vehicle { transition: opacity var(--hero-fade-duration) ease-out; }
+
+  /* Hold the outgoing image underneath the incoming one so the backdrop doesn't flash. */
+  .hero-slide[hidden] {
+    opacity: 1;
+    transition: visibility 0s var(--hero-fade-duration);
+  }
+
+  .hero-slide[hidden] .hero-vehicle {
+    opacity: 0;
+    transition: opacity 0s var(--hero-fade-duration);
+  }
+
+  .hero-slide[hidden] .hero-copy, .hero-slide[hidden] figcaption { visibility: hidden; }
 }
 
 @media (min-width: 761px) and (max-width: 1220px) {
@@ -187,17 +213,16 @@
 }
 
 @media (max-width: 760px) {
-  .hero { --hero-shade: linear-gradient(180deg, #151512f2, #161610b5 41%, transparent 73%); }
+  .hero::before {
+    background:
+      linear-gradient(0deg, var(--fitment-cream, var(--surface)), transparent 11%),
+      linear-gradient(180deg, var(--background) 0 43%, #2a2928 62% 100%);
+  }
   .hero-slide { grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: 1.45rem; min-height: auto; padding-block: 2rem 1.05rem; }
   .hero-copy { align-self: start; }
   .hero h2, .fitment h2 { font-size: clamp(2.52rem, 8.5vw, 4rem); }
   .hero-description { margin-block: .9rem 1.1rem; font-size: .91rem; }
-  .hero-vehicle {
-    height: clamp(150px, 48vw, 275px);
-    margin-bottom: .55rem;
-    object-fit: contain;
-    object-position: center bottom;
-  }
+  .hero-visual { width: min(100%, 34rem); justify-self: center; }
   .hero-controls {
     position: static;
     justify-content: center;
