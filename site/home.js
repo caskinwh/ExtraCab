@@ -19,7 +19,7 @@ function moveSlide(step) {
   activeSlide = (activeSlide + step + slides.length) % slides.length;
   slides[activeSlide].hidden = false;
   slides[activeSlide].inert = false;
-  status.textContent = slides[activeSlide].querySelector('h2').innerText.replace(/\n/g, ' ');
+  status.textContent = slides[activeSlide].getAttribute('aria-label');
 }
 
 controls.querySelectorAll('button').forEach((button) => {
