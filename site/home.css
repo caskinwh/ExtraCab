@@ -215,3 +215,31 @@
     padding: 1rem 1rem 1.15rem;
   }
 }
+
+@media (max-width: 620px) {
+  .hero-slide { grid-template-rows: auto; }
+  .hero-visual { grid-area: 1 / 1; }
+  .hero-vehicle {
+    width: 100%;
+    margin-inline-start: 0;
+    aspect-ratio: auto 1074 / 1464;
+  }
+  .hero-copy {
+    position: relative;
+    grid-area: 1 / 1;
+    z-index: 1;
+    align-self: start;
+    align-content: center;
+    min-block-size: 65vw;
+    padding-block: .85rem;
+    background: none;
+  }
+  .hero-kicker { margin-bottom: .75rem; }
+  .hero-description { min-block-size: 0; margin-block: .65rem .85rem; }
+  .hero-controls {
+    position: absolute;
+    inset: auto 0 clamp(.5rem, 2.5vw, 1rem);
+    padding: 0;
+    pointer-events: none;
+  }
+}

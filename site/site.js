@@ -53,6 +53,57 @@ document.querySelectorAll('[data-enquiry]').forEach((button) => {
   button.addEventListener('click', () => openEnquiry());
 });
 
+const header = document.querySelector('.header-inner');
+const headerNav = header?.querySelector('nav');
+
+if (headerNav && typeof dialog.showModal === 'function') {
+  const phoneLayout = matchMedia('(max-width: 620px)');
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'mobile-menu-trigger';
+  trigger.setAttribute('aria-label', 'Open menu');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', 'mobile-navigation');
+  trigger.setAttribute('aria-expanded', 'false');
+
+  const menu = document.createElement('dialog');
+  menu.id = 'mobile-navigation';
+  menu.className = 'mobile-menu';
+  menu.setAttribute('aria-label', 'Menu');
+  menu.innerHTML = '<div class="mobile-menu-panel"><button type="button" class="mobile-menu-close" aria-label="Close menu" autofocus>×</button></div>';
+
+  const links = headerNav.cloneNode(true);
+  const enquire = document.createElement('button');
+  enquire.type = 'button';
+  enquire.textContent = 'Enquire';
+  links.append(enquire);
+  menu.firstElementChild.append(links);
+  document.body.append(menu);
+  header.prepend(trigger);
+  header.classList.add('has-mobile-menu');
+
+  trigger.addEventListener('click', () => {
+    if (!phoneLayout.matches || menu.open) return;
+    menu.showModal();
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+  menu.querySelector('.mobile-menu-close').addEventListener('click', () => menu.close());
+  menu.addEventListener('click', (event) => {
+    if (event.target === menu) menu.close();
+  });
+  menu.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
+  links.addEventListener('click', (event) => {
+    if (event.target.closest('a')) menu.close();
+  });
+  phoneLayout.addEventListener('change', () => {
+    if (!phoneLayout.matches && menu.open) menu.close();
+  });
+  enquire.addEventListener('click', () => {
+    menu.close();
+    openEnquiry();
+  });
+}
+
 function openEnquiry(vehicle) {
   if (vehicle) {
     const { make, model, cab } = vehicle;
