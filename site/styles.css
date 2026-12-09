@@ -100,6 +100,8 @@ h1, h2 {
 
 .site-header nav { display: flex; align-items: center; gap: clamp(1rem, 3.1vw, 3rem); }
 
+.mobile-menu-trigger { display: none; }
+
 .site-header nav a, .button, .text-link, .footer-link {
   font-size: .86rem;
   font-weight: 700;
@@ -331,6 +333,89 @@ dialog textarea { resize: vertical; }
   .site-header nav { grid-column: 1 / -1; order: 2; gap: 1.5rem; padding: .72rem 0 .22rem; border-top: 1px solid var(--line); }
   .fitment-grid { grid-template-columns: 1fr; }
   .product-media img { aspect-ratio: 1.05; }
+
+  .header-inner.has-mobile-menu {
+    grid-template-columns: 1fr minmax(0, auto) 1fr;
+    gap: .25rem;
+    min-height: 68px;
+    padding-block: .4rem;
+  }
+  .has-mobile-menu .brand { justify-self: center; width: clamp(110px, 35vw, 156px); }
+  .has-mobile-menu > nav, .has-mobile-menu .header-enquiry { display: none; }
+  .has-mobile-menu .header-tools { order: 0; }
+
+  .mobile-menu-trigger {
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+  .mobile-menu-trigger::before, .mobile-menu-trigger::after {
+    content: "";
+    width: 19px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-top: 2px solid var(--editorial-orange, var(--accent));
+    border-radius: 16px 16px 0 0;
+    background: var(--surface);
+  }
+  html:has(.mobile-menu[open]) { overflow: hidden; }
+  .mobile-menu-panel { padding: 1rem 1.4rem max(2rem, env(safe-area-inset-bottom)); }
+  .mobile-menu-close {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.65rem;
+  }
+  .mobile-menu nav { display: grid; margin-top: .65rem; }
+  .mobile-menu nav :is(a, button) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    padding: .8rem .6rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+  }
+  .mobile-menu nav :is(a, button)::after {
+    content: "";
+    width: .45rem;
+    height: .45rem;
+    margin-inline-end: .25rem;
+    border: solid currentColor;
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+  }
+  .mobile-menu nav [aria-current="page"] { color: var(--accent); }
+}
+
+@media (max-width: 620px) and (prefers-reduced-motion: no-preference) {
+  .mobile-menu[open] { animation: mobile-menu-enter .22s ease-out; }
+  @keyframes mobile-menu-enter { from { transform: translateY(100%); } }
 }
 
 @media (prefers-reduced-motion: reduce) {
