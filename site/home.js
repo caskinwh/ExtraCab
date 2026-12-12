@@ -5,82 +5,57 @@ function redirectOldShopLink() {
 redirectOldShopLink();
 window.addEventListener('hashchange', redirectOldShopLink);
 
-const hero = document.querySelector('.hero');
-const stage = hero.querySelector('.hero-stage');
+const stage = document.querySelector('.hero-stage');
 const slides = [...stage.querySelectorAll('.hero-slide')];
-const status = hero.querySelector('#hero-status');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const touchInput = matchMedia('(hover: none) and (pointer: coarse)');
+const hoverInput = matchMedia('(hover: hover) and (pointer: fine)');
 const rotationDelay = 4000;
 let activeSlide = 0;
-let swipeStart;
 let rotationTimer;
 let hovering = false;
 
-function moveSlide(step, announce = false) {
-  const restoreFocus = slides[activeSlide].contains(document.activeElement);
+function showNextSlide() {
   slides[activeSlide].hidden = true;
   slides[activeSlide].inert = true;
-  activeSlide = (activeSlide + step + slides.length) % slides.length;
+  activeSlide = (activeSlide + 1) % slides.length;
   slides[activeSlide].hidden = false;
   slides[activeSlide].inert = false;
-  if (restoreFocus) slides[activeSlide].querySelector('a').focus({ preventScroll: true });
-  if (announce) status.textContent = slides[activeSlide].getAttribute('aria-label');
 }
 
 function scheduleRotation() {
   clearTimeout(rotationTimer);
-  if (reducedMotion.matches || hovering || swipeStart || document.hidden || stage.contains(document.activeElement)) return;
+  // On touch-first devices, slides swap instantly even with Reduce Motion enabled.
+  if ((reducedMotion.matches && !touchInput.matches) || hovering || document.hidden || stage.querySelector(':focus-visible')) return;
 
   rotationTimer = setTimeout(() => {
-    if (!document.querySelector('dialog[open]')) moveSlide(1);
+    if (!document.querySelector('dialog[open]')) showNextSlide();
     scheduleRotation();
   }, rotationDelay);
 }
 
 reducedMotion.addEventListener('change', scheduleRotation);
-document.addEventListener('visibilitychange', scheduleRotation);
+touchInput.addEventListener('change', scheduleRotation);
+
+function resetInteraction() {
+  hovering = hoverInput.matches && stage.matches(':hover');
+  scheduleRotation();
+}
+
+hoverInput.addEventListener('change', resetInteraction);
+document.addEventListener('visibilitychange', resetInteraction);
+window.addEventListener('pageshow', resetInteraction);
 
 stage.addEventListener('pointerenter', (event) => {
-  if (event.pointerType === 'touch') return;
+  if (!hoverInput.matches || event.pointerType === 'touch') return;
   hovering = true;
   scheduleRotation();
 });
 stage.addEventListener('pointerleave', () => {
+  if (!hovering) return;
   hovering = false;
   scheduleRotation();
 });
-stage.addEventListener('focusin', scheduleRotation);
+stage.addEventListener('focusin', () => queueMicrotask(scheduleRotation));
 stage.addEventListener('focusout', () => queueMicrotask(scheduleRotation));
-
-hero.addEventListener('keydown', (event) => {
-  if (event.altKey || event.ctrlKey || event.metaKey ||
-      !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-  event.preventDefault();
-  const direction = event.key === 'ArrowRight' ? 1 : -1;
-  moveSlide(direction, true);
-  scheduleRotation();
-});
-
-stage.addEventListener('pointerdown', (event) => {
-  if (event.isPrimary && event.pointerType === 'touch') {
-    swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY, canSwipe: !event.target.closest('a, button') };
-    scheduleRotation();
-  }
-});
-
-window.addEventListener('pointerup', (event) => {
-  if (swipeStart?.id !== event.pointerId) return;
-  const dx = event.clientX - swipeStart.x;
-  const dy = event.clientY - swipeStart.y;
-  const canSwipe = swipeStart.canSwipe;
-  swipeStart = undefined;
-  if (canSwipe && Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) moveSlide(dx < 0 ? 1 : -1, true);
-  scheduleRotation();
-});
-
-window.addEventListener('pointercancel', (event) => {
-  if (swipeStart?.id !== event.pointerId) return;
-  swipeStart = undefined;
-  scheduleRotation();
-});
 scheduleRotation();
