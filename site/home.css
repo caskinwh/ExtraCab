@@ -50,7 +50,7 @@
   white-space: nowrap;
 }
 
-.hero-stage { display: grid; touch-action: pan-y pinch-zoom; }
+.hero-stage { display: grid; }
 
 .hero-slide {
   display: grid;
@@ -94,6 +94,8 @@
 }
 
 .hero-visual {
+  position: relative;
+  aspect-ratio: 1485 / 543;
   align-self: end;
   min-width: 0;
   margin: 0;
@@ -103,6 +105,10 @@
   display: block;
   width: 100%;
   height: auto;
+  /* Centre the expanded artwork on the original image area. */
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
 }
 
 @media (width > 900px) {
@@ -171,7 +177,6 @@
     align-content: start;
     padding-block: 2rem 1.45rem;
   }
-  .hero-visual { overflow: hidden; }
   .hero-vehicle {
     /* On stacked layouts, crop the desktop extension and keep the cab at full width. */
     width: calc(100% * 1485 / 965);
@@ -182,33 +187,19 @@
   .hero-description { margin-block: .9rem 1.1rem; font-size: .91rem; }
 }
 
-@media (width > 620px) {
-  .hero-visual {
-    position: relative;
-    aspect-ratio: 1485 / 543;
-    overflow: visible;
-  }
-
-  /* Centre the expanded artwork on the original image area. */
-  .hero-vehicle {
-    position: absolute;
-    inset-block-start: 50%;
-    transform: translateY(-50%);
-  }
-}
-
 @media (620px < width <= 900px) {
   .hero-visual { aspect-ratio: 965 / 543; }
   .hero-copy { position: relative; z-index: 1; }
 }
 
 @media (max-width: 620px) {
+  /* Keep the next section below the fold when Safari collapses its toolbars. */
+  .home-page::before { min-block-size: 100lvh; }
   .hero-slide { grid-template-rows: auto; }
-  .hero-visual { grid-area: 1 / 1; }
+  .hero-visual { grid-area: 1 / 1; aspect-ratio: 1074 / 1464; }
   .hero-vehicle {
     width: 100%;
     margin-inline-start: 0;
-    aspect-ratio: auto 1074 / 1464;
   }
   .hero-copy {
     position: relative;
