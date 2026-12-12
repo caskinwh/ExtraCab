@@ -1,9 +1,9 @@
 const benchFitments = {
-  'ranger-t6-2012': { vehicle: 'ranger', label: 'Ford Ranger T6 SuperCab (2012–2022)' },
+  'ranger-t6-2012': { vehicle: 'ranger', label: 'Ford Ranger T6 SuperCab (2012–2022)', exterior: '/assets/lineup/ranger-t6-white.webp' },
   'ranger-next-gen-2023': { vehicle: 'ranger', label: 'Next-Generation Ford Ranger SuperCab (2023 onwards)' },
-  'hilux-8th-gen-2016': { vehicle: 'hilux', label: '8th-generation Toyota Hilux Xtra Cab (GD-6, 2016–2026)' },
+  'hilux-8th-gen-2016': { vehicle: 'hilux', label: '8th-generation Toyota Hilux Xtra Cab (GD-6, 2016–2026)', exterior: '/assets/lineup/hilux-gd6-white.webp' },
   'hilux-9th-gen-2026': { vehicle: 'hilux', label: '9th-generation Toyota Hilux Xtra Cab (2026 onwards)' },
-  'isuzu-kb-d-max-2013': { vehicle: 'd-max', label: 'Isuzu KB & D-MAX Extended Cab (2013–2021)' },
+  'isuzu-kb-d-max-2013': { vehicle: 'd-max', label: 'Isuzu KB & D-MAX Extended Cab (2013–2021)', exterior: '/assets/lineup/isuzu-kb-white.webp' },
   'isuzu-d-max-2022': { vehicle: 'd-max', label: 'Current-generation Isuzu D-MAX Extended Cab (2022 onwards)' },
   // Keep kits already saved in carts available at checkout.
   'ranger-supercab-2016': { vehicle: 'ranger', label: 'Ford Ranger SuperCab (2016 onwards)', legacy: true },

@@ -1,6 +1,10 @@
-const requestedVehicle = new URLSearchParams(location.search).get('vehicle')?.toLowerCase();
+const params = new URLSearchParams(location.search);
+const requestedVehicle = params.get('vehicle')?.toLowerCase();
 const vehicleKey = Object.hasOwn(kitVehicles, requestedVehicle) ? requestedVehicle : 'ranger';
 const vehicle = kitVehicles[vehicleKey];
+const requestedFitment = params.get('fitment');
+const candidateFitment = Object.hasOwn(benchFitments, requestedFitment) ? benchFitments[requestedFitment] : null;
+const chosenFitment = candidateFitment?.vehicle === vehicleKey && !candidateFitment.legacy ? candidateFitment : null;
 const vehicleName = `${vehicle.name} ${vehicle.cab}`;
 const vehicleCard = document.querySelector('.vehicle-card');
 const vehicleDialog = document.querySelector('#vehicle-detail');
@@ -10,7 +14,8 @@ const purchaseForm = document.querySelector('#vehicle-purchase');
 const fitmentSelect = purchaseForm.elements.fitment;
 const variantSelect = purchaseForm.elements.variant;
 const purchasePrice = purchaseForm.querySelector('.purchase-price');
-const gallery = createBenchGallery(document.querySelector('#vehicle-gallery'), vehicle, 'vehicle-views');
+const gallery = createBenchGallery(document.querySelector('#vehicle-gallery'),
+  chosenFitment?.exterior ? null : vehicle, 'vehicle-views');
 
 if (vehicleKey !== 'ranger') {
   document.title = `${vehicleName} Rear Seat Kit Fitment | Extra Cab`;
@@ -22,6 +27,18 @@ if (vehicleKey !== 'ranger') {
   Object.assign(vehicleCard.querySelector('img'), {
     src: vehicle.exterior, width: vehicle.width, height: vehicle.height,
   });
+}
+
+if (chosenFitment) {
+  document.querySelector('#vehicle-fitment-choice').hidden = true;
+  fitmentSelect.disabled = true;
+  const summary = document.querySelector('#selected-fitment');
+  summary.querySelector('span').textContent = chosenFitment.label;
+  summary.hidden = false;
+
+  if (chosenFitment.exterior) {
+    Object.assign(vehicleCard.querySelector('img'), { src: chosenFitment.exterior, width: 1440, height: 780 });
+  }
 }
 
 vehicleDialog.querySelector('#vehicle-detail-title').textContent = vehicle.name;
@@ -82,9 +99,10 @@ variantSelect.addEventListener('change', () => selectBenchVariant(variantSelect.
 
 purchaseForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const fitment = benchFitments[fitmentSelect.value];
+  const fitmentId = chosenFitment ? requestedFitment : fitmentSelect.value;
+  const fitment = benchFitments[fitmentId];
   if (fitment?.vehicle !== vehicleKey || fitment.legacy) return;
-  if (!addBenchToCart(fitmentSelect.value, variantSelect.value)) return;
+  if (!addBenchToCart(fitmentId, variantSelect.value)) return;
   vehicleDialog.close();
   openCart();
 });

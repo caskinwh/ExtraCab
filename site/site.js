@@ -23,20 +23,23 @@ document.body.insertAdjacentHTML('beforeend', `
     <form id="enquiry-form">
       <button class="close" type="button" aria-label="Close enquiry">×</button>
       <h2 id="enquiry-title">Prepare an enquiry.</h2>
-      <p class="dialog-intro">Add your bakkie’s details to create a message you can copy and share.</p>
+      <p class="dialog-intro">Add your bakkie’s details, then email the enquiry to Extra Cab.</p>
       <div class="field-row">
-        <label>Make<input name="make" placeholder="e.g. Ford" required maxlength="60"></label>
-        <label>Model<input name="model" placeholder="e.g. Ranger" required maxlength="60"></label>
+        <label>Make<input name="make" placeholder="e.g. Mitsubishi" required maxlength="60"></label>
+        <label>Model<input name="model" placeholder="e.g. Triton" required maxlength="60"></label>
       </div>
       <div class="field-row">
         <label>Model year<input name="year" placeholder="e.g. 2022" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required title="Enter a four-digit model year"></label>
-        <label>Cab or trim <span>(optional)</span><input name="cab" placeholder="e.g. SuperCab" maxlength="90"></label>
+        <label>Cab type or trim <span>(optional)</span><input name="cab" placeholder="e.g. Club Cab" maxlength="90"></label>
       </div>
       <label>Rear cab details <span>(optional)</span><textarea name="notes" rows="2" maxlength="600" placeholder="Existing seats, storage or modifications"></textarea></label>
       <button class="button button-primary form-submit" type="submit">Create enquiry <span aria-hidden="true">→</span></button>
       <div id="enquiry-result" hidden>
         <label>Enquiry draft<textarea id="enquiry-draft" readonly rows="6"></textarea></label>
-        <button class="button button-secondary" id="copy-enquiry" type="button">Copy enquiry</button>
+        <div class="enquiry-actions">
+          <a class="button button-primary" id="email-enquiry">Email enquiry</a>
+          <button class="button button-secondary" id="copy-enquiry" type="button">Copy enquiry</button>
+        </div>
       </div>
       <p id="copy-status" role="status"></p>
     </form>
@@ -47,6 +50,7 @@ const dialog = document.querySelector('#enquiry');
 const form = document.querySelector('#enquiry-form');
 const result = document.querySelector('#enquiry-result');
 const draft = document.querySelector('#enquiry-draft');
+const emailEnquiry = document.querySelector('#email-enquiry');
 const status = document.querySelector('#copy-status');
 
 document.querySelectorAll('[data-enquiry]').forEach((button) => {
@@ -55,8 +59,9 @@ document.querySelectorAll('[data-enquiry]').forEach((button) => {
 
 const header = document.querySelector('.header-inner');
 const headerNav = header?.querySelector('nav');
+const headerTools = header?.querySelector('.header-tools');
 
-if (headerNav && typeof dialog.showModal === 'function') {
+if (headerNav && headerTools && typeof dialog.showModal === 'function') {
   const phoneLayout = matchMedia('(max-width: 620px)');
   const trigger = document.createElement('button');
   trigger.type = 'button';
@@ -79,11 +84,17 @@ if (headerNav && typeof dialog.showModal === 'function') {
   links.append(enquire);
   menu.firstElementChild.append(links);
   document.body.append(menu);
-  header.prepend(trigger);
+
+  function placeMenuTrigger() {
+    const target = phoneLayout.matches ? header : headerTools;
+    target.prepend(trigger);
+  }
+
+  placeMenuTrigger();
   header.classList.add('has-mobile-menu');
 
   trigger.addEventListener('click', () => {
-    if (!phoneLayout.matches || menu.open) return;
+    if (menu.open) return;
     menu.showModal();
     trigger.setAttribute('aria-expanded', 'true');
   });
@@ -95,9 +106,7 @@ if (headerNav && typeof dialog.showModal === 'function') {
   links.addEventListener('click', (event) => {
     if (event.target.closest('a')) menu.close();
   });
-  phoneLayout.addEventListener('change', () => {
-    if (!phoneLayout.matches && menu.open) menu.close();
-  });
+  phoneLayout.addEventListener('change', placeMenuTrigger);
   enquire.addEventListener('click', () => {
     menu.close();
     openEnquiry();
@@ -153,15 +162,18 @@ form.addEventListener('submit', (event) => {
   const lines = [
     'Hi ExtraCab,',
     '',
-    'I’d like to enquire about rear bench fitment for my extended-cab bakkie.',
+    'Could you let me know if you have a rear seat kit that fits my extended-cab bakkie?',
     '',
     `Vehicle: ${value('year')} ${value('make')} ${value('model')}`,
   ];
 
-  if (value('cab')) lines.push(`Cab or trim: ${value('cab')}`);
+  if (value('cab')) lines.push(`Cab type or trim: ${value('cab')}`);
   if (value('notes')) lines.push(`Rear cab details: ${value('notes')}`);
 
   draft.value = lines.join('\n');
+  const subject = encodeURIComponent('Rear seat kit fitment enquiry');
+  const body = encodeURIComponent(lines.join('\r\n'));
+  emailEnquiry.href = `mailto:alex@extracab.co.za?subject=${subject}&body=${body}`;
   result.hidden = false;
   status.textContent = '';
   draft.focus();
