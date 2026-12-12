@@ -52,10 +52,13 @@ function createBenchGallery(container, vehicle, id) {
   let revision = 0;
   let variant = 'standard';
 
-  const frames = [{
+  const frames = vehicle ? [{
     file: vehicle.doors, caption: 'Doors open', focus: vehicle.focus, illustration: true,
     alt: `White ${vehicle.name} ${vehicle.cab} with its cab open and the stitched Extra Cab bench fitted`,
-  }, ...benchDetails];
+  }, ...benchDetails] : [{
+    file: 'bench', caption: 'Rear bench overview', focus: 50, illustration: true,
+    alt: 'Example of the Extra Cab rear bench cushion and padded backrest',
+  }, ...benchDetails.slice(1)];
 
   image.className = 'vehicle-view-image';
   media.prepend(image);
@@ -110,7 +113,7 @@ function createBenchGallery(container, vehicle, id) {
       variant = 'standard';
       image.hidden = true;
       label.textContent = 'Fitment illustration';
-      caption.textContent = 'Doors open';
+      caption.textContent = frames[0].caption;
       count.textContent = `1 of ${frames.length}`;
       showView(0);
     },

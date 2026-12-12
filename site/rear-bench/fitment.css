@@ -181,6 +181,8 @@
 #vehicle-purchase [hidden] { display: none; }
 .purchase-options label { min-width: 0; margin: 0; }
 .purchase-options select { min-height: 44px; font-size: .88rem; }
+.purchase-fitment { display: grid; align-content: start; gap: .18rem; font-size: .85rem; }
+.purchase-fitment strong { font-size: .81rem; }
 
 @media (max-width: 710px) {
   .vehicle-section { grid-template-columns: 1fr; }
